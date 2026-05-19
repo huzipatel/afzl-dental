@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+/* AFZL - modern atelier / streetwear-aesthetic tokens.
+   Palette is warm-neutral with a single chromatic accent. */
+@theme {
+  --color-bone:       #f5f1ea;   /* page background, warm off-white */
+  --color-ink:        #0e0e0c;   /* near-black for type + primary surfaces */
+  --color-paper:      #ffffff;   /* pure white surface */
+  --color-taupe:      #8b8074;   /* muted secondary text */
+  --color-stone:      #cfc7ba;   /* divider / quiet line */
+  --color-camel:      #c9a87a;   /* warm metallic-feeling accent */
+  --color-terra:      #c75d3c;   /* the accent — terracotta */
+  --color-terra-deep: #9a4126;   /* hover / pressed */
+  --color-mist-bone:  #ebe5d9;   /* slightly deeper neutral for cards */
+
+  /* Type stack:
+       display = wide, structural — for the wordmark and oversized hero
+       sans    = workhorse for body
+       mono    = labels, indices, tickers, numerals */
+  --font-display: "Geist", "Söhne", "Inter Tight", system-ui, sans-serif;
+  --font-sans:    "Inter Tight", "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono:    "JetBrains Mono", "Geist Mono", ui-monospace, "SF Mono", monospace;
+
+  --radius-card: 2px;       /* nearly square — atelier discipline */
+  --shadow-card: none;      /* no shadows; rely on line + space */
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--color-bone);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-feature-settings: "ss01", "ss02", "cv11";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+  font-weight: 500;
+}
+
+/* Eyebrow / ticker labels */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-taupe);
+}
+
+/* Numeric / index labels */
+.index {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--color-taupe);
+}
+
+/* Marquee — runs along the top of dark sections; pauses on hover/reduced-motion. */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.marquee-track {
+  animation: marquee 40s linear infinite;
+}
+.marquee:hover .marquee-track { animation-play-state: paused; }
+
+/* Focus state. */
+:where(a, button, input, textarea, select):focus-visible {
+  outline: 2px solid var(--color-terra);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+  .marquee-track { animation: none !important; }
+}
+
+/* Atelier divider — single hairline used heavily through the layout. */
+.hairline { border-color: var(--color-stone); }

@@ -1,0 +1,72 @@
+---
+---
+
+<section id="after-hours" class="bg-ink text-bone border-t border-stone">
+  <div class="mx-auto max-w-7xl px-5 sm:px-8 py-20 md:py-28 grid md:grid-cols-12 gap-10 items-start">
+    <div class="md:col-span-7">
+      <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-bracken text-terra mb-4">— 02 / Manifesto</p>
+      <h2 class="font-display text-[clamp(40px,6vw,84px)] leading-[0.95] tracking-[-0.025em]">
+        Open<br />
+        <span class="italic text-terra">after hours.</span>
+      </h2>
+      <p class="mt-8 max-w-2xl text-[17px] leading-relaxed text-bone/80">
+        Most clinics close when the working day does. That means time off,
+        lost income, juggled childcare, and small problems that grow into
+        bigger ones because the appointment never gets made.
+      </p>
+      <p class="mt-4 max-w-2xl text-[17px] leading-relaxed text-bone/80">
+        We don't operate that way. Four nights a week we're open until 8 pm,
+        with the same unhurried care as a morning slot. Phone after work, see
+        us after work, be home before bedtime.
+      </p>
+
+      <div class="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-px bg-bone/15 border border-bone/15">
+        {[
+          { idx: "Mon", val: "10–20" },
+          { idx: "Tue", val: "10–20" },
+          { idx: "Wed", val: "10–20" },
+          { idx: "Thu", val: "10–20" },
+        ].map((d) => (
+          <div class="bg-ink p-4">
+            <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-bone/55">{d.idx}</p>
+            <p class="font-display text-2xl mt-1">{d.val}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- RIGHT: stamped 'after hours' card -->
+    <div class="md:col-span-5">
+      <div class="border border-bone/20 p-7 sm:p-9 relative">
+        <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-bone/55">Latest reservation</p>
+        <p class="font-display text-7xl text-bone mt-2">20:00</p>
+        <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-bone/70 mt-1">Mon · Tue · Wed · Thu</p>
+
+        <div class="h-px bg-bone/15 my-6"></div>
+
+        <ul class="space-y-3 text-[15px]">
+          <li class="flex items-start gap-3">
+            <span class="font-mono text-[10px] uppercase tracking-wider text-terra mt-1.5">01</span>
+            <span><strong class="text-bone">Same-week</strong> evening reservations for routine care.</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="font-mono text-[10px] uppercase tracking-wider text-terra mt-1.5">02</span>
+            <span><strong class="text-bone">Same-day</strong> emergency triage. Call before 18:00.</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="font-mono text-[10px] uppercase tracking-wider text-terra mt-1.5">03</span>
+            <span><strong class="text-bone">Saturday</strong> sessions for non-working hours.</span>
+          </li>
+        </ul>
+
+        <a
+          href="#contact"
+          class="mt-7 inline-flex w-full items-center justify-between bg-terra text-bone font-mono uppercase text-[12px] tracking-[0.16em] px-5 py-3 hover:bg-terra-deep transition-colors"
+        >
+          Reserve an evening
+          <span aria-hidden>→</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

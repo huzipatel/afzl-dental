@@ -1,0 +1,42 @@
+---
+const year = new Date().getFullYear();
+---
+
+<footer class="bg-bone text-ink border-t border-stone">
+  <div class="mx-auto max-w-7xl px-5 sm:px-8 py-14 grid md:grid-cols-12 gap-8">
+    <div class="md:col-span-5">
+      <p class="font-display text-5xl font-semibold tracking-[0.15em]">AFZL</p>
+      <p class="mt-2 font-mono text-[10px] uppercase tracking-[0.18em] text-taupe">
+        Dental Atelier · Est. 2026
+      </p>
+      <p class="mt-5 text-ink/75 text-[14px] leading-relaxed max-w-sm">
+        Family, cosmetic and emergency dentistry, delivered with the discipline
+        of a workshop. By appointment, after hours.
+      </p>
+    </div>
+
+    <div class="md:col-span-3">
+      <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-taupe mb-3">Visit</p>
+      <p class="text-[14px] text-ink leading-relaxed">
+        Your clinic address<br />
+        Town · Postcode<br />
+        United Kingdom
+      </p>
+    </div>
+
+    <div class="md:col-span-4">
+      <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-taupe mb-3">Contact</p>
+      <ul class="space-y-1.5 text-[14px]">
+        <li><a href="tel:+440000000000" class="hover:text-terra">0000 000 0000</a></li>
+        <li><a href="mailto:hello@afzl.dental" class="hover:text-terra">hello@afzl.dental</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="border-t border-stone">
+    <div class="mx-auto max-w-7xl px-5 sm:px-8 py-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 font-mono text-[10px] uppercase tracking-[0.18em] text-taupe">
+      <p>© {year} AFZL.</p>
+      <p>CQC-registered · GDC-regulated · United Kingdom.</p>
+    </div>
+  </div>
+</footer>

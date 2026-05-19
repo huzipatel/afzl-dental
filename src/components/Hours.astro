@@ -1,0 +1,51 @@
+---
+const hours = [
+  { day: "Monday",    times: "10:00 — 20:00", note: "Late" },
+  { day: "Tuesday",   times: "10:00 — 20:00", note: "Late" },
+  { day: "Wednesday", times: "10:00 — 20:00", note: "Late" },
+  { day: "Thursday",  times: "10:00 — 20:00", note: "Late" },
+  { day: "Friday",    times: "10:00 — 18:00", note: "" },
+  { day: "Saturday",  times: "11:00 — 16:00", note: "" },
+  { day: "Sunday",    times: "Closed", note: "", closed: true },
+];
+---
+
+<section id="hours" class="bg-bone border-t border-stone">
+  <div class="mx-auto max-w-7xl px-5 sm:px-8 py-20 md:py-28 grid md:grid-cols-12 gap-10 items-start">
+    <div class="md:col-span-5">
+      <p class="eyebrow mb-3">— 04 / Hours</p>
+      <h2 class="font-display text-3xl md:text-5xl text-ink leading-[1.05] tracking-[-0.02em]">
+        Find a time<br />
+        that fits.
+      </h2>
+      <p class="mt-6 max-w-md text-ink/75 text-[15px] leading-relaxed">
+        Evening clinics Monday to Thursday. Late afternoons Friday. A Saturday
+        session for non-working hours. Emergency triage by phone every weekday
+        before 18:00.
+      </p>
+    </div>
+
+    <div class="md:col-span-7">
+      <div class="border border-ink">
+        <div class="bg-ink text-bone px-5 py-3 flex items-center justify-between">
+          <p class="font-mono text-[10px] uppercase tracking-[0.18em]">Timetable · Vol. 01</p>
+          <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-terra">AFZL</p>
+        </div>
+        <dl class="divide-y divide-ink/10">
+          {hours.map((h, i) => (
+            <div class={`grid grid-cols-[40px_1fr_auto_auto] gap-4 items-center px-5 py-3.5 ${h.closed ? "text-ink/45 bg-mist-bone" : "text-ink"}`}>
+              <span class="font-mono text-[10px] uppercase tracking-[0.18em] text-taupe">{String(i + 1).padStart(2, "0")}</span>
+              <dt class="font-display text-lg">{h.day}</dt>
+              <dd class="font-mono text-[13px] tabular-nums">{h.times}</dd>
+              <dd>
+                {h.note && (
+                  <span class="font-mono text-[10px] uppercase tracking-[0.18em] bg-terra text-bone px-2 py-0.5">{h.note}</span>
+                )}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>

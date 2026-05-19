@@ -1,0 +1,111 @@
+---
+// "Lookbook" services grid - each card has a generative SVG abstract + indexed caption.
+const services = [
+  { idx: "01", title: "General & family",        body: "Routine work for every age. Unhurried, gentle, kept simple.", motif: "molar" },
+  { idx: "02", title: "Cosmetic dentistry",      body: "Bonding, veneers, whitening. Restraint over volume.", motif: "smile" },
+  { idx: "03", title: "Crowns & implants",       body: "CAD planning, hand finishing, lasting restoration.", motif: "crown" },
+  { idx: "04", title: "Endodontics",             body: "Modern root canal therapy, often in a single visit.", motif: "endo" },
+  { idx: "05", title: "Clear aligners",          body: "Orthodontics for adults and teens. Planned by your dentist.", motif: "aligner" },
+  { idx: "06", title: "Emergency care",          body: "Pain, swelling, breakage. Daily slots, evenings included.", motif: "emergency" },
+];
+---
+
+<section id="lookbook" class="bg-bone border-t border-stone">
+  <div class="mx-auto max-w-7xl px-5 sm:px-8 py-20 md:py-28">
+    <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12">
+      <div class="max-w-2xl">
+        <p class="eyebrow mb-3">— 01 / Lookbook</p>
+        <h2 class="font-display text-3xl md:text-5xl text-ink leading-[1.05] tracking-[-0.02em]">
+          Six disciplines.<br />
+          One workshop.
+        </h2>
+      </div>
+      <p class="text-ink/70 text-[15px] leading-relaxed max-w-md">
+        Every service planned around you: comfort, timeline, budget. Quiet rooms,
+        steady hands, the kind of detail that comes from people who love this craft.
+      </p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-px bg-stone border border-stone">
+      {services.map((s) => (
+        <article class="group bg-bone hover:bg-paper transition-colors p-5">
+          <!-- Abstract SVG, one per motif -->
+          <div class="aspect-[4/3] bg-mist-bone border border-stone overflow-hidden relative mb-5">
+            <svg viewBox="0 0 200 150" class="absolute inset-0 w-full h-full" aria-hidden="true">
+              {s.motif === "molar" && (
+                <g>
+                  <circle cx="100" cy="75" r="55" fill="none" stroke="#0e0e0c" stroke-width="0.8"/>
+                  <!-- molar silhouette -->
+                  <path d="M70 50 Q85 35 100 35 Q115 35 130 50 Q140 65 135 90 Q130 110 115 110 Q108 110 100 100 Q92 110 85 110 Q70 110 65 90 Q60 65 70 50 Z" fill="#0e0e0c"/>
+                  <path d="M70 50 Q85 35 100 35 Q115 35 130 50 Q140 65 135 90 Q130 110 115 110 Q108 110 100 100 Q92 110 85 110 Q70 110 65 90 Q60 65 70 50 Z" fill="#c75d3c" opacity="0.35"/>
+                </g>
+              )}
+              {s.motif === "smile" && (
+                <g stroke="#0e0e0c" fill="none">
+                  <path d="M40 65 Q100 120 160 65" stroke-width="1.2"/>
+                  {Array.from({ length: 10 }).map((_, i) => {
+                    const t = (i + 0.5) / 10;
+                    const x = 40 + t * 120;
+                    const y = 65 + Math.sin(t * Math.PI) * 35;
+                    return <rect x={x - 4} y={y - 4} width="8" height="14" fill="#0e0e0c"/>
+                  })}
+                  <line x1="40" y1="65" x2="20" y2="65" stroke-width="0.6" stroke-dasharray="3 3"/>
+                  <line x1="160" y1="65" x2="180" y2="65" stroke-width="0.6" stroke-dasharray="3 3"/>
+                </g>
+              )}
+              {s.motif === "crown" && (
+                <g>
+                  <!-- crown silhouette: peaked top, like a small tiara -->
+                  <path d="M55 95 L65 55 L80 85 L100 45 L120 85 L135 55 L145 95 Z" fill="#0e0e0c"/>
+                  <path d="M55 95 L145 95" stroke="#c9a87a" stroke-width="2"/>
+                  <circle cx="65" cy="55" r="3" fill="#c75d3c"/>
+                  <circle cx="100" cy="45" r="4" fill="#c75d3c"/>
+                  <circle cx="135" cy="55" r="3" fill="#c75d3c"/>
+                </g>
+              )}
+              {s.motif === "endo" && (
+                <g stroke="#0e0e0c" fill="none">
+                  <!-- vertical roots radiating from a node -->
+                  <circle cx="100" cy="50" r="14" fill="#0e0e0c"/>
+                  <path d="M100 64 Q92 90 80 120 M100 64 L100 125 M100 64 Q108 90 120 120" stroke-width="1.2"/>
+                  <line x1="100" y1="20" x2="100" y2="36" stroke-width="0.8"/>
+                  <line x1="85" y1="28" x2="93" y2="40" stroke-width="0.6"/>
+                  <line x1="115" y1="28" x2="107" y2="40" stroke-width="0.6"/>
+                </g>
+              )}
+              {s.motif === "aligner" && (
+                <g>
+                  <!-- two stacked U-arcs -->
+                  <path d="M40 60 Q100 100 160 60" fill="none" stroke="#0e0e0c" stroke-width="1.2"/>
+                  <path d="M48 67 Q100 105 152 67" fill="none" stroke="#0e0e0c" stroke-width="1.2"/>
+                  <path d="M40 90 Q100 130 160 90" fill="none" stroke="#0e0e0c" stroke-width="1.2"/>
+                  <path d="M48 97 Q100 135 152 97" fill="none" stroke="#0e0e0c" stroke-width="1.2"/>
+                  <!-- terracotta highlight strip -->
+                  <rect x="42" y="74" width="116" height="2" fill="#c75d3c" opacity="0.7"/>
+                </g>
+              )}
+              {s.motif === "emergency" && (
+                <g>
+                  <!-- diagonal slash with a central dot -->
+                  <line x1="35" y1="115" x2="165" y2="35" stroke="#0e0e0c" stroke-width="1.2"/>
+                  <circle cx="100" cy="75" r="22" fill="#c75d3c"/>
+                  <circle cx="100" cy="75" r="4" fill="#f5f1ea"/>
+                  <text x="100" y="135" font-family="JetBrains Mono, monospace" font-size="8" fill="#0e0e0c" text-anchor="middle" letter-spacing="2">SOS</text>
+                </g>
+              )}
+            </svg>
+            <span class="absolute top-2 left-2 font-mono text-[9px] uppercase tracking-[0.18em] text-ink/60">{`Plate ${s.idx}`}</span>
+            <span class="absolute top-2 right-2 font-mono text-[9px] uppercase tracking-[0.18em] text-ink/60">AFZL</span>
+          </div>
+
+          <div class="flex items-baseline justify-between gap-3 mb-2">
+            <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-taupe">{s.idx}</p>
+            <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-taupe">Service</p>
+          </div>
+          <h3 class="font-display text-2xl text-ink leading-tight">{s.title}</h3>
+          <p class="mt-2 text-[14px] text-ink/70 leading-relaxed">{s.body}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

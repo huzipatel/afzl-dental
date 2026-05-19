@@ -1,0 +1,22 @@
+---
+import Base from "../layouts/Base.astro";
+---
+
+<Base title="404 | AFZL" description="The page you were looking for couldn't be found.">
+  <main class="min-h-screen flex items-center justify-center bg-bone px-6 py-20">
+    <div class="text-center max-w-md">
+      <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-terra mb-4">— Error 404</p>
+      <h1 class="font-display text-7xl text-ink leading-none">Not found.</h1>
+      <p class="mt-6 text-ink/70 leading-relaxed">
+        The link may be broken, or the page has moved. Let us send you back.
+      </p>
+      <a
+        href="/"
+        class="mt-8 inline-flex items-center gap-2 bg-ink text-bone font-mono uppercase text-[12px] tracking-[0.16em] px-5 py-3 hover:bg-terra-deep transition-colors"
+      >
+        Return home
+        <span aria-hidden>→</span>
+      </a>
+    </div>
+  </main>
+</Base>

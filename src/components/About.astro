@@ -1,0 +1,71 @@
+---
+const values = [
+  {
+    idx: "I",
+    title: "Quality without shortcuts",
+    body: "Modern materials, proven techniques. Every restoration is finished by hand. Every consultation is unhurried.",
+  },
+  {
+    idx: "II",
+    title: "Calm, clinical, honest",
+    body: "No upselling. No scare tactics. If you don't need it, we won't sell it. Anything you do, we explain plainly.",
+  },
+  {
+    idx: "III",
+    title: "Built around the patient",
+    body: "Online booking. Evening reservations. Same-day emergencies. Care that respects the fact you have a life.",
+  },
+];
+---
+
+<section id="atelier" class="bg-bone border-t border-stone">
+  <div class="mx-auto max-w-7xl px-5 sm:px-8 py-20 md:py-28 grid md:grid-cols-12 gap-10 items-start">
+    <div class="md:col-span-5">
+      <p class="eyebrow mb-3">— 03 / Atelier</p>
+      <h2 class="font-display text-3xl md:text-5xl text-ink leading-[1.05] tracking-[-0.02em]">
+        A workshop,<br />
+        not a chain.
+      </h2>
+      <p class="mt-6 text-ink/75 text-[15px] leading-relaxed max-w-md">
+        AFZL is a private dental atelier. Small team. Clinical work we'd be
+        proud to do on our own family. Charged fairly. Open in the evenings
+        when our patients actually need us.
+      </p>
+      <p class="mt-4 text-ink/75 text-[15px] leading-relaxed max-w-md">
+        CQC-registered and GDC-regulated. Our team holds postgraduate
+        qualifications in cosmetic, restorative and implant dentistry, and we
+        keep learning, every year, every case.
+      </p>
+    </div>
+
+    <div class="md:col-span-7">
+      <ol class="border border-ink divide-y divide-ink">
+        {values.map((v) => (
+          <li class="grid grid-cols-[60px_1fr] sm:grid-cols-[80px_1fr] gap-4 p-5 sm:p-6 bg-bone">
+            <span class="font-display text-3xl text-terra leading-none">{v.idx}</span>
+            <div>
+              <h3 class="font-display text-xl text-ink">{v.title}</h3>
+              <p class="mt-1.5 text-[14px] text-ink/70 leading-relaxed">{v.body}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+
+      <!-- Numbers strip -->
+      <div class="mt-px bg-ink text-bone grid grid-cols-3 divide-x divide-bone/15 border border-ink">
+        <div class="p-5">
+          <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-bone/55">Established</p>
+          <p class="font-display text-3xl mt-1">2026</p>
+        </div>
+        <div class="p-5">
+          <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-bone/55">Reviews</p>
+          <p class="font-display text-3xl mt-1">4.9 ★</p>
+        </div>
+        <div class="p-5">
+          <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-bone/55">CQC</p>
+          <p class="font-display text-3xl mt-1">100%</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

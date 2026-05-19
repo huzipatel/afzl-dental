@@ -1,0 +1,65 @@
+---
+const nav = [
+  { href: "#lookbook", label: "Lookbook", index: "01" },
+  { href: "#after-hours", label: "After hours", index: "02" },
+  { href: "#atelier", label: "Atelier", index: "03" },
+  { href: "#hours", label: "Hours", index: "04" },
+  { href: "#contact", label: "Contact", index: "05" },
+];
+---
+
+<!-- Ticker bar -->
+<div class="bg-ink text-bone overflow-hidden marquee">
+  <div class="flex whitespace-nowrap marquee-track" aria-hidden="true">
+    {Array.from({ length: 2 }).map(() => (
+      <ul class="flex items-center gap-10 py-2 px-5 font-mono text-[11px] uppercase tracking-[0.18em]">
+        <li>By appointment, after hours.</li>
+        <li class="text-terra">●</li>
+        <li>Open until 8 pm — Mon to Thu.</li>
+        <li class="text-terra">●</li>
+        <li>AFZL — Dental atelier.</li>
+        <li class="text-terra">●</li>
+        <li>Family · Cosmetic · Emergency.</li>
+        <li class="text-terra">●</li>
+        <li>Same-day evenings available.</li>
+        <li class="text-terra">●</li>
+      </ul>
+    ))}
+  </div>
+</div>
+
+<header class="bg-bone border-b border-stone sticky top-0 z-40 backdrop-blur supports-[backdrop-filter]:bg-bone/85">
+  <div class="mx-auto max-w-7xl px-5 sm:px-8 h-16 flex items-center justify-between gap-6">
+    <a href="#" class="group flex items-center gap-3" aria-label="AFZL home">
+      <span class="font-display text-[22px] font-semibold tracking-[0.18em] text-ink">AFZL</span>
+      <span class="hidden sm:inline-block w-px h-5 bg-stone"></span>
+      <span class="hidden sm:inline-block font-mono text-[10px] uppercase tracking-[0.18em] text-taupe">
+        Dental Atelier · Est. 2026
+      </span>
+    </a>
+
+    <nav class="hidden md:flex items-center gap-7 text-sm" aria-label="Primary">
+      {nav.map((n) => (
+        <a href={n.href} class="group inline-flex items-baseline gap-2 text-ink/80 hover:text-ink transition-colors">
+          <span class="font-mono text-[10px] uppercase tracking-[0.18em] text-taupe group-hover:text-terra">{n.index}</span>
+          <span class="font-sans">{n.label}</span>
+        </a>
+      ))}
+    </nav>
+
+    <a
+      href="#contact"
+      class="hidden sm:inline-flex items-center gap-2 bg-ink text-bone text-[12px] font-mono uppercase tracking-[0.16em] px-4 py-2 hover:bg-terra-deep transition-colors"
+    >
+      Reserve
+      <span aria-hidden>→</span>
+    </a>
+    <a
+      href="#contact"
+      class="sm:hidden inline-flex items-center bg-ink text-bone text-[11px] font-mono uppercase tracking-[0.16em] px-3 py-1.5"
+      aria-label="Reserve an appointment"
+    >
+      Reserve
+    </a>
+  </div>
+</header>

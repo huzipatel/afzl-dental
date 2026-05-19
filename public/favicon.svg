@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <rect width="32" height="32" fill="#0e0e0c"/>
+  <!-- AFZL wordmark, condensed, all caps, centred -->
+  <text x="16" y="22" font-family="Geist, Söhne, Inter Tight, system-ui, sans-serif" font-weight="600" font-size="13" letter-spacing="0.5" fill="#f5f1ea" text-anchor="middle">AFZL</text>
+</svg>

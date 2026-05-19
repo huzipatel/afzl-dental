@@ -1,0 +1,134 @@
+---
+// Hero generative SVG: a deconstructed dental form (tooth + arc + grain).
+---
+
+<section class="bg-bone relative">
+  <div class="mx-auto max-w-7xl px-5 sm:px-8 pt-14 pb-16 md:pt-20 md:pb-24 grid md:grid-cols-12 gap-10 items-start">
+    <!-- LEFT: oversized wordmark / tagline -->
+    <div class="md:col-span-7 relative">
+      <div class="flex items-baseline gap-3 mb-8">
+        <span class="font-mono text-[11px] uppercase tracking-[0.18em] text-taupe">FW · 26 / 27</span>
+        <span class="w-10 h-px bg-stone"></span>
+        <span class="font-mono text-[11px] uppercase tracking-[0.18em] text-taupe">Vol. 01</span>
+      </div>
+
+      <h1 class="font-display font-semibold leading-[0.92] tracking-[-0.035em] text-ink text-[clamp(56px,11vw,180px)]">
+        AFZL.
+      </h1>
+      <p class="mt-4 font-display text-[clamp(28px,4vw,56px)] leading-[1.05] tracking-[-0.02em] text-ink">
+        Dental,<br />
+        <span class="text-terra italic">after hours.</span>
+      </p>
+
+      <p class="mt-8 max-w-lg text-[15px] leading-relaxed text-ink/75">
+        A modern dental atelier. Family, cosmetic and emergency care, delivered
+        with the discipline of a workshop and the calm of a private studio.
+        Open into the evening, four nights a week.
+      </p>
+
+      <div class="mt-10 flex flex-wrap items-center gap-4">
+        <a
+          href="#contact"
+          class="inline-flex items-center gap-2 bg-ink text-bone font-mono uppercase text-[12px] tracking-[0.16em] px-5 py-3 hover:bg-terra-deep transition-colors"
+        >
+          Reserve
+          <span aria-hidden>→</span>
+        </a>
+        <a
+          href="#lookbook"
+          class="inline-flex items-center gap-2 text-ink font-mono uppercase text-[12px] tracking-[0.16em] px-5 py-3 border border-ink hover:bg-ink hover:text-bone transition-colors"
+        >
+          View lookbook
+        </a>
+      </div>
+
+      <!-- Stats row, set as a stamped grid -->
+      <dl class="mt-14 border-t border-stone divide-y sm:divide-y-0 sm:divide-x divide-stone grid sm:grid-cols-3 max-w-xl">
+        <div class="py-5 sm:pr-6">
+          <dt class="eyebrow">Open until</dt>
+          <dd class="font-display text-3xl text-ink mt-1">20:00</dd>
+        </div>
+        <div class="py-5 sm:px-6">
+          <dt class="eyebrow">Same-week</dt>
+          <dd class="font-display text-3xl text-ink mt-1">Yes</dd>
+        </div>
+        <div class="py-5 sm:pl-6">
+          <dt class="eyebrow">Regulator</dt>
+          <dd class="font-display text-3xl text-ink mt-1">CQC ✓</dd>
+        </div>
+      </dl>
+    </div>
+
+    <!-- RIGHT: generative dental abstract -->
+    <div class="md:col-span-5">
+      <figure class="relative aspect-[4/5] bg-ink overflow-hidden">
+        <!-- Caption -->
+        <figcaption class="absolute top-4 left-4 right-4 z-10 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.18em] text-bone/80">
+          <span>Plate 01 · Composition / Arch</span>
+          <span>AFZL</span>
+        </figcaption>
+
+        <!-- The abstract: a stylised dental arch + circular tool form -->
+        <svg viewBox="0 0 400 500" class="absolute inset-0 w-full h-full" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <!-- film-grain rectangles to suggest fabric/paper texture -->
+          <defs>
+            <pattern id="grain" width="3" height="3" patternUnits="userSpaceOnUse">
+              <rect width="3" height="3" fill="#0e0e0c"/>
+              <rect width="1" height="1" fill="#f5f1ea" opacity="0.04"/>
+            </pattern>
+            <radialGradient id="warm" cx="50%" cy="35%" r="60%">
+              <stop offset="0%" stop-color="#c75d3c" stop-opacity="0.45"/>
+              <stop offset="55%" stop-color="#c75d3c" stop-opacity="0.10"/>
+              <stop offset="100%" stop-color="#0e0e0c" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect width="400" height="500" fill="url(#grain)"/>
+          <ellipse cx="200" cy="220" rx="220" ry="180" fill="url(#warm)"/>
+
+          <!-- Circular instrument form -->
+          <g transform="translate(200 200)">
+            <circle r="120" fill="none" stroke="#f5f1ea" stroke-width="1" opacity="0.4"/>
+            <circle r="90"  fill="none" stroke="#f5f1ea" stroke-width="1" opacity="0.6"/>
+            <circle r="60"  fill="none" stroke="#c9a87a" stroke-width="1"/>
+            <circle r="30"  fill="#c75d3c" opacity="0.85"/>
+            <circle r="4"   fill="#f5f1ea"/>
+          </g>
+
+          <!-- Dental arch — abstracted as a paired arc with ticks -->
+          <g transform="translate(200 380)">
+            <path d="M-140 0 Q0 -110 140 0" stroke="#f5f1ea" stroke-width="1.5" fill="none" opacity="0.85"/>
+            <path d="M-110 -14 Q0 -100 110 -14" stroke="#c9a87a" stroke-width="1" fill="none" opacity="0.75"/>
+            <!-- tooth ticks along the upper arc -->
+            {Array.from({ length: 14 }).map((_, i) => {
+              const t = (i + 0.5) / 14;
+              const x = -140 + t * 280;
+              // simple parabolic y matching the arc
+              const y = -110 * (1 - Math.pow((x / 140), 2));
+              return <line x1={x} y1={y} x2={x} y2={y + 8} stroke="#f5f1ea" stroke-width="0.8" opacity="0.7"/>
+            })}
+          </g>
+
+          <!-- Cross-hair / index marks -->
+          <g stroke="#f5f1ea" stroke-width="0.6" opacity="0.4">
+            <line x1="20" y1="20" x2="40" y2="20"/>
+            <line x1="20" y1="20" x2="20" y2="40"/>
+            <line x1="380" y1="20" x2="360" y2="20"/>
+            <line x1="380" y1="20" x2="380" y2="40"/>
+            <line x1="20" y1="480" x2="40" y2="480"/>
+            <line x1="20" y1="480" x2="20" y2="460"/>
+            <line x1="380" y1="480" x2="360" y2="480"/>
+            <line x1="380" y1="480" x2="380" y2="460"/>
+          </g>
+        </svg>
+
+        <!-- Bottom strip caption -->
+        <div class="absolute bottom-0 left-0 right-0 bg-ink/85 backdrop-blur-sm px-4 py-3 border-t border-bone/15 flex items-center justify-between text-bone">
+          <p class="font-mono text-[10px] uppercase tracking-[0.18em]">
+            Tonight: same-day evening slots
+          </p>
+          <span class="font-mono text-[10px] text-terra">●</span>
+        </div>
+      </figure>
+    </div>
+  </div>
+</section>
